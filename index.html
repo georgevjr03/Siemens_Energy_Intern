@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · Data Analyst Intern · Siemens Energy Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bg: #0b0f12;
+    --teal: #009999;
+    --teal2: #00cccc;
+    --teal-dim: rgba(0,153,153,0.13);
+    --teal-border: rgba(0,153,153,0.28);
+    --white: #ffffff;
+    --off-white: #f0f4f5;
+    --muted: #8a9ba8;
+    --dark2: #101518;
+    --dark3: #141a1f;
+    --dark4: #1d2630;
+    --rule: rgba(255,255,255,0.07);
+    --amber: #e6a817;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Syne', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,15,18,0.96); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 50px; height: 56px; border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon { width: 28px; height: 28px; }
+  .nav-logo-text { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--white); text-transform: uppercase; }
+  .nav-logo-text span { color: var(--teal); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 50px 80px; position: relative; overflow: hidden; background: #000;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(0,153,153,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,153,153,0.04) 1px, transparent 1px);
+    background-size: 60px 60px; pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: 30%; left: 55%; transform: translate(-50%,-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,153,153,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-ticker {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 34px; overflow: hidden;
+    background: rgba(0,153,153,0.07); border-top: 1px solid var(--teal-border);
+    display: flex; align-items: center;
+  }
+  .hero-ticker-inner {
+    display: flex; white-space: nowrap; animation: ticker 60s linear infinite;
+    font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--teal);
+    letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .hero-content { position: relative; z-index: 2; margin-bottom: 52px; }
+  .hero-kicker { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--teal); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(3.6rem, 8.5vw, 7.5rem); font-weight: 800; color: #fff; line-height: 0.92; margin-bottom: 30px; }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.15); color: #d1d5db; padding: 5px 12px; border-radius: 100px; }
+  .pill.live { background: rgba(0,153,153,0.2); border-color: var(--teal); color: var(--teal2); }
+  .pill.brand { background: var(--teal-dim); border-color: var(--teal-border); color: var(--teal); }
+  .scroll-hint { position: absolute; bottom: 54px; right: 50px; font-family: 'DM Mono', monospace; font-size: 0.58rem; color: #444; letter-spacing: 0.1em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+  /* STAT BANNER */
+  .exp-banner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0; background: var(--dark3); border-bottom: 1px solid var(--rule); }
+  .exp-banner-item { flex: 1; min-width: 130px; padding: 24px 24px; text-align: center; }
+  .exp-divider { width: 1px; height: 48px; background: var(--rule); }
+  .exp-banner-label { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  .exp-banner-val { font-size: 2rem; font-weight: 800; color: var(--teal); line-height: 1; }
+  .exp-banner-sub { font-family: 'DM Mono', monospace; font-size: 0.54rem; color: #555; margin-top: 4px; }
+
+  /* METRICS STRIP */
+  .metrics { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--dark2); }
+  .metric-item { padding: 28px 20px; border-right: 1px solid var(--rule); }
+  .metric-item:last-child { border-right: none; }
+  .metric-num { font-size: 1.9rem; font-weight: 800; color: var(--teal); line-height: 1; margin-bottom: 8px; }
+  .metric-desc { font-family: 'DM Mono', monospace; font-size: 0.60rem; color: var(--muted); letter-spacing: 0.04em; line-height: 1.65; }
+
+  /* SECTIONS */
+  .section { padding: 80px 50px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal); margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 800; line-height: 1.1; margin-bottom: 40px; border-bottom: 1px solid var(--rule); padding-bottom: 20px; color: #fff; }
+
+  /* JD MATCH */
+  .jd-match { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--rule); }
+  .jd-pane { background: var(--dark3); padding: 32px 28px; font-family: 'DM Mono', monospace; font-size: 0.72rem; line-height: 1.9; color: #ccc; }
+  .pane-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 20px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .jd-pane .k { color: #7dd3fc; font-weight: 500; }
+  .jd-pane .v { color: #e5e5e5; font-weight: 500; }
+  .jd-pane .s { color: #9ca3af; }
+  .jd-pane .c { color: #555; }
+  .jd-pane .tick { color: var(--teal2); font-weight: 700; margin: 0 4px; }
+  .jd-pane .part { color: var(--amber); font-weight: 700; margin: 0 4px; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 48px; }
+  .tl-item { padding-left: 28px; border-left: 2px solid var(--teal); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .tl-role { font-size: 1.12rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .tl-co { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; opacity: 0.85; }
+  .tl-points { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+  .tl-points li { font-size: 0.87rem; line-height: 1.65; color: #bbb; padding-left: 16px; position: relative; }
+  .tl-points li::before { content: "→"; position: absolute; left: 0; color: var(--teal); font-size: 0.8rem; }
+  .tl-points li strong { color: #e5e5e5; }
+  .tl-win { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); border-left: 3px solid var(--teal); padding: 8px 12px; margin-top: 10px; line-height: 1.5; background: var(--teal-dim); }
+
+  /* WHY SECTION */
+  .why-section { padding: 80px 50px; background: #000; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .why-card { background: var(--dark3); border: 1px solid var(--rule); padding: 32px 28px; border-top: 3px solid var(--teal); transition: border-color 0.2s, background 0.2s; }
+  .why-card:hover { background: var(--dark4); border-top-color: var(--teal2); }
+  .why-num { font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--teal); opacity: 0.35; margin-bottom: 16px; }
+  .why-card h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+
+  /* CERT GRID */
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cert-card { background: var(--dark3); border: 1px solid var(--rule); padding: 28px; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: var(--teal-border); }
+  .cert-org { font-family: 'DM Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); }
+  .cert-name { font-size: 1rem; font-weight: 700; color: #fff; margin: 8px 0; }
+  .cert-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+  .cert-badge { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--rule); padding: 4px 10px; color: var(--muted); border-radius: 2px; }
+  .cert-badge.preferred { background: var(--teal); color: #000; border-color: var(--teal); font-weight: 700; }
+
+  /* SKILLS */
+  .skills-matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .skill-group h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 12px; font-family: 'DM Mono', monospace; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stag { font-family: 'DM Mono', monospace; font-size: 0.58rem; padding: 4px 10px; border: 1px solid var(--rule); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; border-radius: 3px; }
+  .stag.hot { background: var(--teal); color: #000; border-color: var(--teal); font-weight: 700; }
+  .stag.core { background: var(--dark4); color: #ccc; border-color: rgba(255,255,255,0.12); }
+
+  /* PROJECTS */
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proj-card { background: var(--dark3); border: 1px solid var(--rule); padding: 28px; border-top: 3px solid transparent; transition: border-top-color 0.2s; }
+  .proj-card:hover { border-top-color: var(--teal); }
+  .proj-tag { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 8px; }
+  .proj-name { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .proj-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* SELECTIVE */
+  .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .select-card { background: var(--dark3); border: 1px solid var(--rule); padding: 28px; transition: border-color 0.2s; }
+  .select-card:hover { border-color: var(--teal-border); }
+  .select-org { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); }
+  .select-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: #fff; margin-top: 6px; }
+  .select-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* LINKEDIN BOX */
+  .linkedin-box { background: var(--dark4); border: 2px solid var(--teal); padding: 40px 50px; margin: 60px 50px 0; position: relative; }
+  .linkedin-box::before { content: "LinkedIn Easy Apply · Top Choice Message"; font-family: 'DM Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); position: absolute; top: -1px; left: 28px; background: var(--dark4); padding: 0 8px; transform: translateY(-50%); }
+  .linkedin-char { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .linkedin-char span { color: var(--teal2); font-weight: 700; }
+  .linkedin-text { font-size: 1.05rem; line-height: 1.8; color: #fff; font-weight: 600; max-width: 780px; }
+  .linkedin-text em { font-style: normal; color: var(--teal); }
+
+  /* CONTACT */
+  .contact-section { background: #000; padding: 80px 50px; display: flex; gap: 80px; flex-wrap: wrap; border-top: 1px solid var(--rule); }
+  .contact-section h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); font-weight: 800; color: #fff; line-height: 1.15; }
+  .contact-section h2 span { color: var(--teal); }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 280px; justify-content: center; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--rule); text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+  .c-link:hover { background: var(--teal-dim); border-color: var(--teal-border); }
+  .c-label { font-family: 'DM Mono', monospace; font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.1em; color: #555; display: block; margin-bottom: 4px; }
+  .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer { background: #000; border-top: 1px solid var(--rule); padding: 24px 50px; display: flex; flex-direction: column; gap: 8px; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #444; letter-spacing: 0.06em; }
+  footer span { color: var(--teal); }
+
+  /* STATUS BAR */
+  .status-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: var(--dark4); border-top: 1px solid var(--rule);
+    padding: 0 50px; height: 64px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .sb-left { display: flex; align-items: center; gap: 16px; }
+  .sb-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .sb-title { font-size: 0.78rem; font-weight: 700; color: #fff; }
+  .sb-sub { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--muted); margin-top: 2px; }
+  .sb-right { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; }
+  body { padding-bottom: 64px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="28" height="28" rx="4" fill="rgba(0,153,153,0.15)"/>
+      <path d="M6 14h4l3-6 4 12 3-6h2" stroke="#009999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-logo-text">George <span>Varughese</span> · Data Analyst</span>
+  </div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#why">Why Siemens Energy</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      Data Analyst Intern &nbsp;·&nbsp; Siemens Energy Dubai &nbsp;·&nbsp; Gas Services Division &nbsp;·&nbsp; Tableau · Power BI · SQL · Python &nbsp;·&nbsp; Procurement Analytics &nbsp;·&nbsp; KPI Dashboards &nbsp;·&nbsp; AI Agent Prompting &nbsp;·&nbsp; AWS CCP · Azure AZ-900 &nbsp;·&nbsp; MIT-Founded Startup &nbsp;·&nbsp; McKinsey Forward &nbsp;·&nbsp; Oxford OxML &nbsp;·&nbsp; HPAIR Harvard &nbsp;·&nbsp; UAE Residency Visa · Immediate Start &nbsp;·&nbsp; Decarbonisation · Energy Transition &nbsp;·&nbsp;
+      Data Analyst Intern &nbsp;·&nbsp; Siemens Energy Dubai &nbsp;·&nbsp; Gas Services Division &nbsp;·&nbsp; Tableau · Power BI · SQL · Python &nbsp;·&nbsp; Procurement Analytics &nbsp;·&nbsp; KPI Dashboards &nbsp;·&nbsp; AI Agent Prompting &nbsp;·&nbsp; AWS CCP · Azure AZ-900 &nbsp;·&nbsp; MIT-Founded Startup &nbsp;·&nbsp; McKinsey Forward &nbsp;·&nbsp; Oxford OxML &nbsp;·&nbsp; HPAIR Harvard &nbsp;·&nbsp; UAE Residency Visa · Immediate Start &nbsp;·&nbsp; Decarbonisation · Energy Transition &nbsp;·&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">Application Portfolio · Data Analyst Intern · Siemens Energy · Dubai, UAE · Gas Services Division</div>
+    <h1>George<br><em>Varughese</em></h1>
+    <div class="hero-meta">
+      <span class="pill live">Available Now · UAE Residency Visa · Dubai-Based</span>
+      <span class="pill brand">Siemens Energy Dubai · Gas Services</span>
+      <span class="pill">2+ Years Data Analysis · Tableau · Power BI · SQL · Python</span>
+      <span class="pill">Procurement Analytics · KPI Dashboards · AI Automation</span>
+      <span class="pill">McKinsey Forward · Oxford OxML · HPAIR Harvard</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- STAT BANNER -->
+<div class="exp-banner">
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Data Analysis Experience</div>
+    <div class="exp-banner-val">2+</div>
+    <div class="exp-banner-sub">Years · SQL · Python · Dashboards</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Reporting Impact</div>
+    <div class="exp-banner-val">40%</div>
+    <div class="exp-banner-sub">Overhead Reduction · UAE Gov Client</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Defect Rate Reduced</div>
+    <div class="exp-banner-val">7×</div>
+    <div class="exp-banner-sub">15% → Under 2% · Sole Analyst</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Cloud Certifications</div>
+    <div class="exp-banner-val">2</div>
+    <div class="exp-banner-sub">AWS CCP · Azure AZ-900 · Active</div>
+  </div>
+  <div class="exp-divider"></div>
+  <div class="exp-banner-item">
+    <div class="exp-banner-label">Global Programmes</div>
+    <div class="exp-banner-val">3</div>
+    <div class="exp-banner-sub">McKinsey · Oxford · Harvard</div>
+  </div>
+</div>
+
+<!-- METRICS STRIP -->
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">Tbl</div>
+    <div class="metric-desc">Tableau · Power BI · KPI Dashboards · Procurement Visualisation · Interactive Reports</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">SQL</div>
+    <div class="metric-desc">Multi-source Query Design · Supplier Data Compilation · Trend Reporting · Automated Pipelines</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">MIT</div>
+    <div class="metric-desc">Founded Startup Culture · US Engineering Standard · Cross-Timezone · Full Ownership Delivery</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">AI</div>
+    <div class="metric-desc">Agent Prompting · LLM Tools · Oxford OxML GenAI · Data-Driven Decision Automation</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">Now</div>
+    <div class="metric-desc">Immediate Start · UAE Residency Visa · Dubai-Based · Siemens Energy Office Ready</div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<section class="section" id="match" style="background: var(--dark3); max-width: 100%; padding: 80px 50px;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Job Description vs. Profile</div>
+    <div class="section-title">Requirement Match —<br>Every Line Accounted For</div>
+    <p style="font-size:0.88rem; color:var(--muted); max-width:680px; margin-bottom:32px; line-height:1.7;">
+      Siemens Energy's Data Analyst Intern role maps directly to 2+ years of Tableau/Power BI dashboard development, SQL-driven procurement analytics, Python automation, AI agent prompting, and stakeholder-facing report delivery — across UAE/KSA government enterprise and MIT-founded US-culture environments.
+    </p>
+    <div class="jd-match">
+      <div class="jd-pane">
+        <div class="pane-label">Siemens Energy — Data Analyst Intern · What You'll Do &amp; Bring</div>
+<span class="c">// Role Requirements</span>
+{
+  <span class="k">tableau_dashboards</span>: <span class="v">"Develop &amp; maintain interactive KPI dashboards"</span>,
+  <span class="k">market_supplier_analysis</span>: <span class="v">"Analyse trends, support procurement decisions"</span>,
+  <span class="k">stakeholder_reports</span>: <span class="v">"Prepare detailed summaries for internal teams"</span>,
+  <span class="k">rfq_po_support</span>: <span class="v">"Local RFQs, PO release mapping testing"</span>,
+  <span class="k">digital_filing_system</span>: <span class="v">"Develop &amp; implement procurement filing"</span>,
+  <span class="k">python_automation</span>: <span class="v">"Implied: data pipeline &amp; reporting scripting"</span>,
+  <span class="k">ai_agent_prompting</span>: <span class="v">"Create &amp; prompt AI agents for decisions"</span>,
+  <span class="k">ms_office_advanced</span>: <span class="v">"Advanced Excel, Word, PowerPoint"</span>,
+  <span class="k">communication</span>: <span class="v">"Written &amp; verbal English, attention to detail"</span>,
+  <span class="k">degree_field</span>: <span class="v">"Engineering or related — recently completed"</span>
+}
+      </div>
+      <div class="jd-pane">
+        <div class="pane-label">George Varughese Kaimoottil — Profile Match</div>
+<span class="c">// Evidence of delivery</span>
+{
+  <span class="k">tableau_dashboards</span>: <span class="tick">✓</span> <span class="v">"Tableau &amp; Power BI dashboards built for UAE/KSA gov clients"</span>,
+  <span class="k">market_supplier_analysis</span>: <span class="tick">✓</span> <span class="v">"SQL-driven trend &amp; defect analysis across government datasets"</span>,
+  <span class="k">stakeholder_reports</span>: <span class="tick">✓</span> <span class="v">"Weekly &amp; quarterly business review reports for senior clients"</span>,
+  <span class="k">rfq_po_support</span>: <span class="part">~</span> <span class="s">"Procurement data workflows; rapid ramp-up capability confirmed"</span>,
+  <span class="k">digital_filing_system</span>: <span class="tick">✓</span> <span class="v">"Built data schemas, validation, filing systems at Maura &amp; Emdad"</span>,
+  <span class="k">python_automation</span>: <span class="tick">✓</span> <span class="v">"40% overhead reduction via Python pipeline automation"</span>,
+  <span class="k">ai_agent_prompting</span>: <span class="tick">✓</span> <span class="v">"AI agents at Maura + Oxford OxML GenAI/LLM training 2025"</span>,
+  <span class="k">ms_office_advanced</span>: <span class="tick">✓</span> <span class="v">"Production daily use across Excel, Word, PowerPoint"</span>,
+  <span class="k">communication</span>: <span class="tick">✓</span> <span class="v">"Cross-market reporting: UAE, KSA, USA, Sweden stakeholders"</span>,
+  <span class="k">degree_field</span>: <span class="tick">✓</span> <span class="v">"B.Tech CSE, IIIT Kottayam — graduated 2025"</span>
+}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="max-width:100%; padding:80px 50px; background:var(--bg);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Production Delivery · Not Coursework</div>
+    <div class="section-title">Experience</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">May 2025 – Present <span class="tl-date-span">· Full-Time</span></div>
+        <div class="tl-role">Data Analyst & Reporting Systems Developer</div>
+        <div class="tl-co">Reach Group · Dubai, UAE</div>
+        <div class="tl-dept">Tableau · Power BI · SQL Reporting · Python Automation · UAE &amp; KSA Gov Clients</div>
+        <ul class="tl-points">
+          <li><strong>Interactive dashboard development:</strong> Designed and maintained Tableau and Power BI dashboards for UAE and KSA government procurement clients — visualising supplier KPIs, savings measures, and operational performance for executive business reviews.</li>
+          <li><strong>SQL-driven data analysis:</strong> Wrote complex queries across MySQL, PostgreSQL, and MSSQL to extract, transform, and compile supplier and operational data from multiple source systems into structured analytical reports.</li>
+          <li><strong>Python automation:</strong> Developed scripts automating data collection, transformation, and report generation — reducing manual reporting overhead by <strong>40%</strong> for a UAE government client.</li>
+          <li><strong>Business review reporting:</strong> Prepared and published detailed weekly and quarterly business review reports — compiling multi-source data, charting trends, and translating complex findings into decision-ready formats for senior stakeholders.</li>
+          <li><strong>Digital workflow development:</strong> Contributed to digital filing system design and procurement document management workflows — defining schemas, validation logic, and ingestion pipelines for live operational use.</li>
+        </ul>
+        <div class="tl-win">▸  40% Reporting Overhead Reduction · Python Automation · UAE Government Procurement Client · Measurable Efficiency Impact</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Oct 2025 – Present <span class="tl-date-span">· Full-Time (Remote)</span></div>
+        <div class="tl-role">Research & Data Systems Analyst</div>
+        <div class="tl-co">Emdad Human Resources Company · Riyadh, KSA</div>
+        <div class="tl-dept">Root-Cause Analysis · Data Quality · Government Systems · Saudi Arabia</div>
+        <ul class="tl-points">
+          <li><strong>Sole analyst on mission-critical data system:</strong> Deployed to investigate a live government data failure — 500+ active records, 15% defect rate, no documentation, in active operational use. Full ownership of root-cause investigation and corrective intervention.</li>
+          <li><strong>Defect root-cause analysis:</strong> Identified three distinct categories of data quality and integrity defects, mapped error propagation paths, and diagnosed precise root causes contributing to record loss and operational failures.</li>
+          <li><strong>Data quality restoration:</strong> Reduced the system defect rate from 15% to under 2% — a <strong>7× improvement</strong> — in 6 weeks, zero downtime. Rebuilt validation logic from first principles.</li>
+          <li><strong>Documentation &amp; SOPs:</strong> Produced data flow diagrams, defect analysis reports, and operational SOPs enabling the client team to independently monitor data quality post-handover.</li>
+          <li><strong>Government stakeholder reporting:</strong> Sole analytical interface for Saudi government IT operations — presenting findings and corrective action plans in clear, non-technical formats for senior stakeholders throughout a six-week critical incident.</li>
+        </ul>
+        <div class="tl-win">▸  7× Defect Reduction (15% → &lt;2%) · Sole Analyst · Zero Downtime · Government Data Quality — Rigour Applicable to Procurement Analytics</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Jun 2024 – Apr 2025 <span class="tl-date-span">· Full-Time (Remote)</span></div>
+        <div class="tl-role">Technical Analyst & Data Systems Developer</div>
+        <div class="tl-co">Maura (MIT-Founded AI Startup) · San Francisco, USA</div>
+        <div class="tl-dept">US Engineering Culture · Python Pipelines · AI Agent Development · Cross-Timezone</div>
+        <ul class="tl-points">
+          <li><strong>Production data infrastructure:</strong> Built production data collection and processing systems from first principles inside a US-culture MIT-founded startup — full ownership of schemas, ingestion pipelines, validation logic, and analytical output quality.</li>
+          <li><strong>AI agent development:</strong> Developed and prompted AI agents for data-driven decision-making workflows — building prompting strategies, evaluation methodology, and LLM-assisted data pipeline components. Direct match to Siemens Energy's AI agent capability mandate.</li>
+          <li><strong>Python data automation:</strong> Implemented Python scripts and data processing pipelines for ML model inputs, backend analytics, and cloud data flows — cross-timezone delivery with stakeholders in UAE, Sweden, and USA.</li>
+          <li><strong>Contributed to Graph RAG research:</strong> Knowledge graph-backed LLM pipeline development — grounding in how AI tools can enhance procurement and operational decision-making at scale.</li>
+        </ul>
+        <div class="tl-win">▸  Production AI Agent &amp; Data Systems · MIT/US Engineering Culture · Precision Standard Most Regional Candidates Won't Have</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY SIEMENS ENERGY -->
+<div class="why-section" id="why">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Motivation · Alignment</div>
+    <div class="section-title" style="border-bottom:1px solid var(--rule); padding-bottom:20px; margin-bottom:0;">Why Siemens Energy</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>The Energy Transition Mission Is the Most Consequential Challenge of This Decade</h3>
+        <p>Siemens Energy's commitment to decarbonisation and reliable energy is not a corporate slogan — it is an operational mandate backed by 150 years of engineering heritage and ~100,000 people in 90+ countries. The UAE is at the centre of this transformation. Being inside the data function that makes procurement decisions smarter and supply chains more efficient at this company, in this region, at this moment is not just a job — it is where analytical work has the highest real-world consequence.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>The Gas Services Division's Procurement Analytics Mandate Is Exactly What I've Been Doing</h3>
+        <p>Market trend analysis, supplier KPI dashboards, procurement report preparation, digital filing system development, RFQ support — this is not an adjacent skill set I am stretching towards. It is a direct description of the kind of work I have been doing for government procurement and enterprise clients in the UAE and KSA. The difference is Siemens Energy's scale, engineering rigour, and global team context — which is exactly the environment that pushes this work further.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>The AI Agent Mandate Is Where My Profile Is Genuinely Rare</h3>
+        <p>Siemens Energy explicitly calls out the ability to create and prompt AI agents as a role differentiator. My production experience at Maura building AI agent workflows, combined with Oxford OxML training in Generative AI and LLM fundamentals, means this is not a skill I am planning to develop — it is something I can deploy on day one. For an intern candidate, that is a meaningful competitive differentiator.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS & PROGRAMMES -->
+<section class="section" id="certifications" style="max-width:100%; padding:80px 50px; background:var(--dark2);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Qualifications</div>
+    <div class="section-title">Certifications &<br>Selective Programmes</div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <span class="cert-org">Amazon Web Services</span>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-desc">Cloud infrastructure, analytics services, and data pipeline fundamentals — applicable to scalable procurement data architecture and cloud-native reporting environments at Siemens Energy's digital operations.</div>
+        <span class="cert-badge preferred">Cloud · Active · Feb 2024</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">Microsoft</span>
+        <div class="cert-name">Azure Fundamentals AZ-900</div>
+        <div class="cert-desc">Azure cloud and data centre fundamentals — multi-cloud awareness directly relevant to Siemens Energy's Azure and Microsoft 365 environment. Complements Power BI and Office Suite production capability.</div>
+        <span class="cert-badge preferred">Cloud · Active</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">McKinsey & Company</span>
+        <div class="cert-name">Forward Programme 2025</div>
+        <div class="cert-desc">Globally competitive selection — structured analytical problem-solving, root-cause-first reasoning, and communication of complex findings to non-technical stakeholders. Directly applicable to how a strong data analyst operates in a procurement context.</div>
+        <span class="cert-badge preferred">Competitive · Global Selection</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">University of Oxford</span>
+        <div class="cert-name">OxML Machine Learning Summer School 2025</div>
+        <div class="cert-desc">Oxford's competitive ML Summer School — Generative AI, LLM fundamentals, RAG architectures, and model evaluation. Provides the technical grounding behind AI agent creation and prompting that Siemens Energy specifically calls out in this role description.</div>
+        <span class="cert-badge preferred">Oxford · GenAI / LLM · AI Agents</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects" style="max-width:100%; padding:80px 50px; background:var(--bg);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Delivered · Not Coursework</div>
+    <div class="section-title">Key Projects</div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-tag">Tableau · Power BI · SQL · Procurement KPIs · Government Client</div>
+        <div class="proj-name">Procurement Analytics Dashboard — UAE Government Client</div>
+        <div class="proj-desc">Designed and maintained an interactive Tableau and Power BI dashboard suite for a UAE government procurement client — tracking supplier KPIs, savings measures, and operational performance indicators. Built recurring refresh cycles aligned to weekly and quarterly business review cadences. Direct analogue to Siemens Energy's Gas Services dashboard mandate.</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag">Python · Data Pipeline · 40% Efficiency · Automation</div>
+        <div class="proj-name">Python Reporting Automation Pipeline — 40% Overhead Reduction</div>
+        <div class="proj-desc">Developed Python scripts automating the full reporting cycle for a UAE government client — data collection, transformation, validation, and report generation. Reduced manual overhead by 40% through scripted pipeline optimisation. Demonstrates the exact automation capability Siemens Energy calls out in the intern role description.</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag">Graph RAG · LLM · AI Agent · Production Research</div>
+        <div class="proj-name">AI Agent & Graph RAG Pipeline (Maura)</div>
+        <div class="proj-desc">Contributed to knowledge graph-backed LLM pipeline development and AI agent prompting strategies at Maura — building evaluation methodology and prompting frameworks for data-driven decision workflows. This is the production AI agent experience that directly matches Siemens Energy's stated differentiator requirement for this role.</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag">Python ML · Firebase · End-to-End · Data Lifecycle</div>
+        <div class="proj-name">Face Recognition Attendance System</div>
+        <div class="proj-desc">Built end-to-end using Python ML libraries with live inference and Firebase cloud storage — covering the full supervised ML pipeline: data collection, model training, real-time inference, cloud persistence, and UI. Demonstrates hands-on data lifecycle understanding from raw input to user-facing output, relevant to building procurement data systems.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" style="max-width:100%; padding:80px 50px; background:var(--dark3);" id="skills">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Capabilities</div>
+    <div class="section-title">Skills Matrix</div>
+    <div class="skills-matrix">
+      <div class="skill-group">
+        <h3>Data Visualisation & Dashboards</h3>
+        <div class="skill-tags">
+          <span class="stag hot">Tableau</span>
+          <span class="stag hot">Power BI</span>
+          <span class="stag hot">KPI Dashboard Design</span>
+          <span class="stag hot">Interactive Reports</span>
+          <span class="stag core">Data Storytelling</span>
+          <span class="stag core">Business Review Formats</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data Analysis & SQL</h3>
+        <div class="skill-tags">
+          <span class="stag hot">SQL</span>
+          <span class="stag hot">Python (pandas, NumPy)</span>
+          <span class="stag hot">EDA</span>
+          <span class="stag hot">Root-Cause Analysis</span>
+          <span class="stag core">MySQL · PostgreSQL · MSSQL</span>
+          <span class="stag core">Data Mining</span>
+          <span class="stag core">Trend Analysis</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>AI, Automation & Tools</h3>
+        <div class="skill-tags">
+          <span class="stag hot">AI Agent Prompting</span>
+          <span class="stag hot">LLM Tools</span>
+          <span class="stag hot">Python Automation</span>
+          <span class="stag hot">Graph RAG</span>
+          <span class="stag core">GenAI (Oxford OxML)</span>
+          <span class="stag core">NLP / NLU</span>
+          <span class="stag core">Model Evaluation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Productivity & Cloud</h3>
+        <div class="skill-tags">
+          <span class="stag hot">Excel (Advanced)</span>
+          <span class="stag hot">PowerPoint</span>
+          <span class="stag hot">Word / Documentation</span>
+          <span class="stag hot">AWS (CCP Certified)</span>
+          <span class="stag hot">Azure (AZ-900)</span>
+          <span class="stag core">Firebase</span>
+          <span class="stag core">REST APIs</span>
+          <span class="stag core">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTIVE PROGRAMMES -->
+<section class="section" id="selective" style="max-width:100%; padding:80px 50px; background:var(--bg);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Global Selection · Learning Agility</div>
+    <div class="section-title">Programmes &<br>Achievements</div>
+    <div class="select-grid">
+      <div class="select-card">
+        <span class="select-org">McKinsey & Company</span>
+        <h3>Forward Programme 2025</h3>
+        <p>Selected from worldwide candidates on analytical capability and structured problem-solving. The root-cause-first, hypothesis-driven analytical thinking it develops directly mirrors how strong procurement data analysis operates — diagnosing the right supplier or market problem before proposing the intervention.</p>
+      </div>
+      <div class="select-card">
+        <span class="select-org">University of Oxford</span>
+        <h3>OxML Summer School 2025</h3>
+        <p>Accepted to Oxford's competitive ML Summer School — in-depth training in Generative AI, LLM fundamentals, and model evaluation from worldwide applicants. Provides the technical grounding for AI agent creation and prompting capability that Siemens Energy explicitly identifies as a differentiator for this data analyst role.</p>
+      </div>
+      <div class="select-card">
+        <span class="select-org">Harvard University</span>
+        <h3>HPAIR Delegate 2025</h3>
+        <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants — on academic merit, leadership, and cross-cultural engagement. The internationally distributed thinking this reflects maps directly to Siemens Energy's global team environment with 130+ nationalities across 90+ countries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" style="max-width:100%; padding:60px 50px 80px; background:var(--dark2);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-label">Academic Foundation</div>
+    <div class="section-title">Education</div>
+    <div style="padding-left:28px; border-left:2px solid var(--rule);">
+      <div class="tl-date">2021 – 2025</div>
+      <div class="tl-role">B.Tech, Computer Science & Engineering</div>
+      <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam</div>
+      <div style="margin-top:12px;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.06em; line-height:2;">
+          Database Systems &nbsp;·&nbsp; Data Structures & Algorithms &nbsp;·&nbsp; Statistical Analysis &nbsp;·&nbsp; Machine Learning &nbsp;·&nbsp; Artificial Intelligence &nbsp;·&nbsp; Business Analytics &nbsp;·&nbsp; Computer Networks &nbsp;·&nbsp; Operating Systems &nbsp;·&nbsp; Systems Design
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <h2>Data-Driven.<br><span>Dubai-Based.</span><br>Ready for Siemens Energy.</h2>
+    <p style="color:var(--muted); font-size:0.85rem; margin-top:20px; line-height:1.7; max-width:380px;">
+      UAE Residency Visa, immediate start, Dubai office ready. 2+ years of Tableau, SQL, Python automation, and AI agent development delivered for UAE and KSA government clients and a MIT-founded US startup. The Data Analyst Intern role at Siemens Energy's Gas Services division is exactly where this analytical profile creates the most impact.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Phone · WhatsApp</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub</span>
+        <span class="c-val">github.com/georgevjr03</span>
+      </div>
+    </a>
+    <a class="c-link" href="#">
+      <div>
+        <span class="c-label">Location & Availability</span>
+        <span class="c-val">Dubai, UAE — UAE Residency Visa — Immediate Start</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese Kaimoottil  ·  <span>Data Analyst Intern Application</span>  ·  Siemens Energy  ·  Gas Services Division  ·  Dubai, UAE  ·  June 2026</p>
+  <p>Tableau · Power BI · <span>SQL · Python Automation · AI Agent Prompting · AWS · Azure · UAE &amp; KSA Enterprise Delivery</span></p>
+</footer>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <div class="sb-left">
+    <div class="sb-indicator"></div>
+    <div>
+      <div class="sb-title">George Varughese Kaimoottil</div>
+      <div class="sb-sub">Data Analyst Intern · Siemens Energy · Gas Services · Dubai</div>
+    </div>
+  </div>
+  <div class="sb-right">Available · Immediate Start · UAE Visa ✓</div>
+</div>
+
+</body>
+</html>
